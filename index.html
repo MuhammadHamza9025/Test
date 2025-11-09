@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Contact Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        input[type="text"]::placeholder,
+        input[type="email"]::placeholder,
+        input[type="tel"]::placeholder,
+        textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            transition: var(--transition);
+        }
+
+        input:focus+.input-icon,
+        select:focus+.input-icon,
+        textarea:focus+.input-icon {
+            color: var(--primary-color);
+        }
+
+        select {
+            padding-left: 1rem;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 3rem;
+        }
+
+        textarea {
+            padding: 1rem;
+            resize: vertical;
+            min-height: 120px;
+            padding-left: 3rem;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: var(--border-radius);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message,
+        .error-message-global {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            font-weight: 500;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error-message-global {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="header">
+            <i class="fas fa-envelope"></i>
+            <h1>Get in Touch</h1>
+            <p class="subtitle">We're here to help. Share your thoughts with us.</p>
+        </div>
+        <form id="submission-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                <div class="error-message" id="name-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                <div class="error-message" id="email-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrapper">
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                    <i class="fas fa-phone input-icon"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="country">Country</label>
+                <div class="input-wrapper">
+                    <select id="country" name="country" required>
+                        <option value="">Select your country</option>
+                        <option value="USA">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <i class="fas fa-globe input-icon"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <div class="input-wrapper">
+                    <textarea id="message" name="message" placeholder="Tell us more about your inquiry..."
+                        required></textarea>
+                    <i class="fas fa-comment input-icon"></i>
+                </div>
+                <div class="error-message" id="message-error"></div>
+            </div>
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+            <div id="success-message" class="success-message"></div>
+            <div id="error-message-global" class="error-message-global"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('submission-form');
+        const successMsg = document.getElementById('success-message');
+        const errorMsgGlobal = document.getElementById('error-message-global');
+
+        // Basic client-side validation
+        function validateForm() {
+            let isValid = true;
+            const fields = [
+                { id: 'name', errorId: 'name-error', required: true },
+                { id: 'email', errorId: 'email-error', required: true },
+                { id: 'country', errorId: null, required: true },
+                { id: 'message', errorId: 'message-error', required: true }
+            ];
+
+            fields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const errorEl = field.errorId ? document.getElementById(field.errorId) : null;
+                input.classList.remove('error');
+
+                if (field.required && !input.value.trim()) {
+                    input.classList.add('error');
+                    if (errorEl) {
+                        errorEl.textContent = `${input.name.charAt(0).toUpperCase() + input.name.slice(1)} is required.`;
+                        errorEl.style.display = 'block';
+                    }
+                    isValid = false;
+                } else if (field.id === 'email' && input.value && !/\S+@\S+\.\S+/.test(input.value)) {
+                    input.classList.add('error');
+                    if (errorEl) {
+                        errorEl.textContent = 'Please enter a valid email address.';
+                        errorEl.style.display = 'block';
+                    }
+                    isValid = false;
+                } else if (errorEl) {
+                    errorEl.style.display = 'none';
+                }
+            });
+
+            return isValid;
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsgGlobal.style.display = 'none';
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const formData = new FormData(this);
+            const url = 'http://127.0.0.1:5000/submit';
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            // Disable button and show loading
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            fetch(url, {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        successMsg.textContent = data.message || 'Thank you! Your message has been sent successfully.';
+                        successMsg.style.display = 'block';
+                        form.reset();
+                    } else {
+                        throw new Error(data.message || 'Submission failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    errorMsgGlobal.textContent = error.message || 'An error occurred. Please try again later.';
+                    errorMsgGlobal.style.display = 'block';
+                })
+                .finally(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Add focus styles for error
+        form.addEventListener('input', function (e) {
+            if (e.target.classList.contains('error')) {
+                e.target.classList.remove('error');
+                const errorEl = document.getElementById(`${e.target.id}-error`);
+                if (errorEl) errorEl.style.display = 'none';
+            }
+        });
+    </script>
+
+    <style>
+        input.error,
+        select.error,
+        textarea.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</body>
+
+</html>
